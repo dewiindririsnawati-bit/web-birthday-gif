@@ -1,0 +1,947 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a1124">
+<title>Happy Birthday 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#f7eee4;
+  --lace:#fffaf3;
+  --blush:#e9d4d3;
+  --red:#8a1329;
+  --deep:#5c0f1f;
+  --rose:#c8384f;
+}
+* {box-sizing:border-box;margin:0}
+html,body {height:100%}
+body {
+  font-family:"Josefin Sans",system-ui,sans-serif;
+  background:var(--deep);
+  overflow:hidden;
+}
+.scene {
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:safe center;
+  gap:18px;padding:64px 20px 26px;
+  text-align:center;overflow-y:auto;
+  opacity:0;visibility:hidden;
+  transition:opacity .3s,visibility .3s;
+}
+.scene.active {opacity:1;visibility:visible}
+.scene>* {flex-shrink:0}
+.script {
+  font-family:"Great Vibes",cursive;
+  font-weight:400;line-height:1.1;
+  font-size:clamp(2.6rem,11vw,4.2rem);
+}
+.lab {font-weight:600;font-size:1.15rem}
+.small {font-size:.8rem;opacity:.85;line-height:1.5}
+.hide {display:none!important}
+
+.ging {
+  color:var(--cream);
+  background:
+    repeating-linear-gradient(0deg,#ffffff1c 0 26px,#0000 26px 52px),
+    repeating-linear-gradient(90deg,#ffffff1c 0 26px,#0000 26px 52px),
+    #7a1124;
+}
+.bls {color:var(--deep);background:var(--blush)}
+.strp {
+  color:var(--cream);
+  background:repeating-linear-gradient(90deg,#8e1a2d 0 12px,#741022 12px 16px);
+}
+.crm {
+  color:var(--deep);background:var(--cream);
+  padding-bottom:70px;
+}
+.crm::before {
+  content:"";position:fixed;inset:12px;
+  border:2px solid var(--red);border-radius:14px;
+  pointer-events:none;
+}
+.crm::after {
+  content:"";position:fixed;left:12px;right:12px;bottom:12px;
+  height:46px;border-radius:0 0 12px 12px;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,#ffffff22 0 12px,#0000 12px 24px),
+    repeating-linear-gradient(90deg,#ffffff22 0 12px,#0000 12px 24px),
+    var(--red);
+}
+.crm>* {position:relative;z-index:1}
+.crp {
+  color:var(--cream);
+  background:#b01f3a;
+  background-image:linear-gradient(135deg,#a3152e,#c8384f,#741022);
+}
+.pill {
+  font:inherit;font-weight:600;font-size:.85rem;
+  padding:9px 24px;border-radius:99px;
+  border:1.5px solid currentColor;
+  background:transparent;color:inherit;
+  cursor:pointer;transition:transform .2s,background .2s;
+}
+.pill:hover,.pill:focus-visible {
+  transform:translateY(-2px);outline:none;
+  background:#ffffff26;
+}
+.pill.fill {background:var(--cream);color:var(--red);border-color:var(--cream)}
+#mus {
+  position:fixed;top:18px;right:18px;z-index:10;
+  width:38px;height:38px;padding:0;font-size:1rem;
+  background:var(--red);color:var(--cream);
+  border-color:var(--cream);
+}
+#cv {position:fixed;inset:0;z-index:9;pointer-events:none}
+
+/* Gerbang sandi */
+.gate {
+  display:flex;flex-wrap:wrap;gap:28px 44px;
+  justify-content:center;align-items:center;
+}
+.lace {
+  width:min(290px,68vw);height:auto;
+  filter:drop-shadow(0 8px 14px #0005);
+}
+.gp {display:grid;gap:14px;justify-items:center}
+.dots {display:flex;gap:10px}
+.dots i {
+  width:36px;height:36px;border:2px solid var(--cream);
+  border-radius:10px;display:grid;place-items:center;
+  font:700 1.2rem "Josefin Sans";font-style:normal;
+}
+.kp {display:grid;grid-template-columns:repeat(3,64px);gap:12px}
+.kp button {
+  width:64px;height:64px;border:0;border-radius:50%;
+  cursor:pointer;background:var(--cream);color:var(--red);
+  font:700 1.6rem "Josefin Sans";
+  box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px #d9a0a8,0 3px 0 #3d0813;
+}
+.kp button:active {transform:translateY(3px)}
+.shake {animation:sh .4s}
+@keyframes sh {25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* Kotak kejutan */
+.boxes {display:grid;grid-template-columns:repeat(2,1fr);gap:20px 30px}
+@media(min-width:760px){.boxes{grid-template-columns:repeat(4,1fr)}}
+.box {
+  display:grid;justify-items:center;gap:4px;
+  background:none;border:0;cursor:pointer;
+  color:var(--deep);font:600 .95rem "Josefin Sans";
+}
+.box svg {width:clamp(96px,26vw,132px);height:auto;transition:transform .25s;filter:drop-shadow(0 6px 6px #5c0f1f44)}
+.box:hover svg {transform:translateY(-6px) rotate(-4deg)}
+.box.done {opacity:.6}
+
+/* Amplop */
+#envSvg {
+  width:min(340px,86vw);height:auto;
+  overflow:visible;cursor:pointer;
+  filter:drop-shadow(0 10px 12px #0006);
+}
+.flap {transform-origin:150px 40px;transition:transform .6s}
+.ltr {transition:transform .6s .3s}
+#envSvg.open .flap {transform:scaleY(-1)}
+#envSvg.open .ltr {transform:translateY(-40px)}
+
+/* Surat */
+.lt {
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);
+  gap:22px;align-items:center;width:min(720px,100%);
+}
+@media(max-width:600px){.lt{grid-template-columns:1fr}}
+.col {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph {
+  display:block;
+  background:var(--img,linear-gradient(135deg,#e3aab4,#8a1329)) center/cover;
+  border:3px solid var(--lace);height:100px;
+  background-size:cover;background-position:center;
+  background-repeat:no-repeat;
+}
+.col .ph:first-child {grid-column:span 2;height:170px}
+.tx {display:grid;gap:14px;justify-items:center}
+#ltxt {
+  white-space:pre-line;font-size:.95rem;
+  line-height:1.75;font-weight:400;
+  max-height:48vh;overflow-y:auto;
+}
+
+/* Kenangan */
+.vinyl {
+  position:relative;width:min(220px,54vw);
+  cursor:pointer;border:0;background:none;
+}
+.vinyl svg {width:100%;height:auto;filter:drop-shadow(0 8px 10px #5c0f1f66)}
+#disc {
+  transform-origin:100px 100px;
+  animation:spin 5s linear infinite;
+  animation-play-state:paused;
+}
+.vinyl.on #disc {animation-play-state:running}
+@keyframes spin {to{transform:rotate(360deg)}}
+.pols {
+  display:flex;justify-content:safe center;
+  width:100%;overflow-x:auto;padding:14px 10px 18px;
+  scroll-snap-type:x proximity;
+}
+.pol {
+  flex:0 0 auto;scroll-snap-align:center;
+  width:clamp(78px,21vw,116px);
+  padding:6px 6px 20px;background:#fff;
+  box-shadow:0 5px 12px #0004;
+  transform:rotate(var(--r));margin:0 -4px;
+}
+.pol .ph {height:clamp(66px,18vw,100px);border:0}
+
+/* Kue */
+#cake {width:min(310px,80vw);height:auto;overflow:visible}
+.flame {
+  cursor:pointer;transform-box:fill-box;
+  transform-origin:50% 100%;
+  animation:fl .35s infinite alternate ease-in-out;
+  transition:opacity .25s,transform .25s;
+}
+.flame.out {
+  opacity:0;transform:scale(.1);
+  pointer-events:none;animation:none;
+}
+@keyframes fl {
+  from{transform:scale(1) rotate(-3deg)}
+  to{transform:scale(.9,1.12) rotate(3deg)}
+}
+.row {display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* Bunga mekar */
+#bloomFx {
+  position:fixed;inset:0;z-index:11;
+  pointer-events:none;overflow:hidden;
+}
+.bloom-flower {
+  position:absolute;bottom:-15px;
+  width:clamp(100px,24vw,175px);
+  transform-origin:bottom center;
+  opacity:0;
+  animation:flowerBloom .85s cubic-bezier(.16,1,.3,1) forwards;
+}
+.bloom-flower:nth-child(1){left:5%}
+.bloom-flower:nth-child(2){left:28%;animation-delay:.08s}
+.bloom-flower:nth-child(3){right:28%;animation-delay:.12s}
+.bloom-flower:nth-child(4){right:5%;animation-delay:.04s}
+@keyframes flowerBloom {
+  0%{opacity:0;transform:translateY(100px) scale(.15) rotate(-12deg)}
+  65%{opacity:1;transform:translateY(-8px) scale(1.08) rotate(3deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+}
+.bloom-petal {
+  transform-box:fill-box;transform-origin:center;
+  animation:petalOpen .65s ease-out both;
+}
+@keyframes petalOpen {from{transform:scale(.15)}to{transform:scale(1)}}
+.falling-petal {
+  position:absolute;top:35%;width:15px;height:22px;
+  border-radius:100% 0 100% 0;
+  background:linear-gradient(135deg,#ffb2c2,#a70e35);
+  animation:petalFall 1.5s ease-in forwards;
+}
+@keyframes petalFall {
+  from{opacity:1;transform:translateY(0) rotate(0)}
+  to{opacity:0;transform:translateY(65vh) rotate(300deg)}
+}
+
+/* Alasan */
+#reason {
+  width:min(400px,100%);min-height:90px;
+  display:grid;place-items:center;padding:14px 18px;
+  border:2px solid var(--red);border-radius:16px;
+  background:var(--lace);line-height:1.5;
+}
+.hearts {display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(330px,100%)}
+.hb {
+  font-size:2rem;line-height:1.1;border:0;
+  background:none;color:var(--red);cursor:pointer;
+  transition:transform .2s;
+}
+.hb:hover {transform:scale(1.2)}
+.hb.done {animation:bt .5s}
+@keyframes bt {40%{transform:scale(1.5)}}
+
+/* Penutup */
+.big {
+  font-size:clamp(6rem,30vw,9.5rem);
+  font-weight:700;line-height:1;
+  text-shadow:0 3px 0 var(--deep),0 6px 0 var(--deep),0 18px 22px #0006;
+  animation:beat 1.6s infinite;
+}
+@keyframes beat {
+  0%,50%,100%{transform:scale(1)}
+  15%{transform:scale(1.07)}
+  35%{transform:scale(1.03)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+}
+</style>
+</head>
+
+<body>
+<canvas id="cv"></canvas>
+<div id="bloomFx"></div>
+<button class="pill" id="mus" aria-label="Musik">♪</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<clipPath id="hc">
+<path transform="translate(15 13) scale(.85)" d="M100 178C30 120 8 90 8 58C8 30 30 10 56 10C76 10 92 20 100 36C108 20 124 10 144 10C170 10 192 30 192 58C192 90 170 120 100 178Z"/>
+</clipPath>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#d99aa5"/><stop offset="1" stop-color="#7a1124"/>
+</linearGradient>
+<pattern id="gp" width="12" height="12" patternUnits="userSpaceOnUse">
+<rect width="12" height="12" fill="#a3152e"/>
+<rect width="6" height="6" fill="#c8384f"/>
+<rect x="6" y="6" width="6" height="6" fill="#c8384f"/>
+</pattern>
+<symbol id="hbox" viewBox="0 0 120 120">
+<path d="M60 112C18 80 4 60 4 38C4 18 20 6 36 6C48 6 56 12 60 22C64 12 72 6 84 6C100 6 116 18 116 38C116 60 102 80 60 112Z" fill="url(#gp)" stroke="#6b0c1d" stroke-width="2.5"/>
+<path d="M20 34C22 22 30 16 40 15" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g fill="#fffaf3"><circle cx="30" cy="54" r="2.6"/><circle cx="90" cy="54" r="2.6"/><circle cx="46" cy="80" r="2.6"/><circle cx="74" cy="80" r="2.6"/><circle cx="60" cy="96" r="2.6"/></g>
+<g fill="#d3162f" stroke="#7d0c1c" stroke-width="2">
+<ellipse cx="41" cy="19" rx="19" ry="10" transform="rotate(-18 41 19)"/>
+<ellipse cx="79" cy="19" rx="19" ry="10" transform="rotate(18 79 19)"/>
+<path d="M56 27L43 49L53 45ZM64 27L77 49L67 45Z"/>
+<circle cx="60" cy="23" r="7"/>
+</g>
+</symbol>
+</defs>
+</svg>
+
+<!-- SANDI -->
+<section class="scene ging active" id="gate">
+<div class="gate">
+<div id="gLace"></div>
+<div class="gp">
+<p class="lab">masukkan kata sandi</p>
+<div class="dots" id="dots"></div>
+<div class="kp" id="kp"></div>
+<p class="small" id="hint"></p>
+</div>
+</div>
+</section>
+
+<!-- MENU -->
+<section class="scene bls" id="hub">
+<h1 class="script">Pilih Kejutanmu!</h1>
+<div class="boxes" id="boxes"></div>
+<p class="small">ketuk kotak misteri untuk membuka kadonya</p>
+<button class="pill fill hide" id="toFin" data-go="fin">satu kejutan terakhir ♥</button>
+</section>
+
+<!-- AMPLOP -->
+<section class="scene strp" id="env">
+<h1 class="script">Happy Birthday!</h1>
+<svg id="envSvg" viewBox="0 0 300 210" aria-label="Amplop surat">
+<rect x="10" y="40" width="280" height="160" rx="6" fill="#ecc9a8"/>
+<g class="ltr"><rect x="30" y="52" width="240" height="140" rx="4" fill="#fffaf2"/></g>
+<path d="M10 40L150 135L10 200Z" fill="#f3dcc2"/>
+<path d="M290 40L150 135L290 200Z" fill="#f3dcc2"/>
+<path d="M10 200L150 100L290 200Z" fill="#f8e6d0"/>
+<g class="flap"><path d="M10 40L150 140L290 40Z" fill="#f9ead7"/></g>
+</svg>
+<p class="script" style="font-size:1.8rem">ketuk amplopnya untuk membaca suratmu!</p>
+<button class="pill" data-go="hub">kembali ke menu</button>
+</section>
+
+<!-- SURAT -->
+<section class="scene crp" id="letter">
+<div class="lt">
+<div class="col" id="col"></div>
+<div class="tx">
+<p id="ltxt"></p>
+<button class="pill" data-go="hub">kembali ke menu</button>
+</div>
+</div>
+</section>
+
+<!-- KENANGAN -->
+<section class="scene crm" id="mem">
+<h1 class="script">our memories</h1>
+<button class="vinyl" id="vinyl" aria-label="Putar musik">
+<svg viewBox="0 0 200 200">
+<g id="disc">
+<circle cx="100" cy="100" r="96" fill="#8f0f26"/>
+<g fill="none" stroke="#4a0816" stroke-opacity=".5">
+<circle cx="100" cy="100" r="84"/>
+<circle cx="100" cy="100" r="74"/>
+<circle cx="100" cy="100" r="64"/>
+<circle cx="100" cy="100" r="54"/>
+</g>
+<path d="M100 100L100 4A96 96 0 0 1 182 52Z" fill="#fff" opacity=".12"/>
+</g>
+<circle cx="100" cy="100" r="40" fill="#f7eee4"/>
+<path id="ic1" d="M90 82L121 100L90 118Z" fill="#b3122f"/>
+<g id="ic2" class="hide" fill="#b3122f">
+<rect x="88" y="82" width="9" height="36" rx="2"/>
+<rect x="105" y="82" width="9" height="36" rx="2"/>
+</g>
+</svg>
+</button>
+<p class="small">ketuk piringan hitam untuk memutar lagu kita</p>
+<div class="pols" id="pols"></div>
+<button class="pill" data-go="hub">kembali ke menu</button>
+</section>
+
+<!-- ALASAN -->
+<section class="scene crm" id="rsn">
+<h1 class="script" id="rTitle"></h1>
+<p class="lab" id="prog"></p>
+<div id="reason">ketuk hati mana saja ♡</div>
+<div class="hearts" id="hearts"></div>
+<button class="pill" data-go="hub">kembali ke menu</button>
+</section>
+
+<!-- KUE -->
+<section class="scene bls" id="cakeS">
+<h1 class="script" id="wishTxt">Make a wish…</h1>
+<svg id="cake" viewBox="0 0 240 230" aria-label="Kue ulang tahun">
+<ellipse cx="120" cy="222" rx="112" ry="9" fill="#5c0f1f33"/>
+<rect x="25" y="150" width="190" height="70" rx="14" fill="#8a1329"/>
+<path d="M25 158q15.8 20 31.7 0t31.7 0t31.7 0t31.7 0t31.7 0t31.7 0V150H25z" fill="#fffaf3"/>
+<rect x="50" y="110" width="140" height="44" rx="12" fill="#b3122f"/>
+<path d="M50 118q11.7 16 23.3 0t23.3 0t23.3 0t23.3 0t23.3 0t23.3 0V110H50z" fill="#fffaf3"/>
+<g font-size="20" text-anchor="middle"><text x="36" y="152">🍒</text><text x="204" y="152">🍒</text></g>
+<g fill="#fffaf3" font-size="18" text-anchor="middle"><text x="80" y="198">♥</text><text x="120" y="208">♥</text><text x="160" y="198">♥</text></g>
+<g id="candles"></g>
+</svg>
+<p class="small">ketuk apinya, atau tiup beneran lewat mic</p>
+<div class="row" id="blowRow">
+<button class="pill fill" id="micBtn">🎤 tiup beneran</button>
+<button class="pill" id="blowBtn">pakai tombol</button>
+</div>
+<button class="pill" data-go="hub">kembali ke menu</button>
+</section>
+
+<!-- PENUTUP -->
+<section class="scene ging" id="fin">
+<div id="fLace"></div>
+<h1 class="script" id="fTop"></h1>
+<div class="big" id="big"></div>
+<p class="small" id="age" style="max-width:34ch;font-size:.95rem"></p>
+<p class="script" id="outro" style="font-size:1.9rem"></p>
+<div class="row"><button class="pill" id="again">ulangi dari awal</button></div>
+</section>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  name: "Sayang",
+  from: "Aku",
+  age: 20,
+  birth: "2006-11-22T00:00:00",
+  passcode: "2211",
+  hint: "petunjuk: hari pertama kita ketemu\n(* = hapus, # = ulang)",
+
+  // Sesuaikan dengan folder musik kamu
+  music: "musik/music.mp3",
+
+  cover: "gambar/foto-cover.jpg",
+  coverFocus: "xMidYMin slice",
+
+  // Foto tidak bisa ditambah dari perangkat
+  allowPhotoPick: false,
+
+  // Tepat 4 foto kenangan
+  photos: [
+    "gambar/photo1.jpg",
+    "gambar/photo2.jpg",
+    "gambar/photo3.jpg",
+    "gambar/photo4.jpg"
+  ],
+
+  letter: `Untuk orang favoritku,
+
+Selamat ulang tahun yang ke-{age}, {name}! Terima kasih sudah bikin hari-hari biasa terasa spesial. Setiap momen sama kamu akan selalu kusimpan.
+
+Aku beruntung banget punya kamu. Semoga di umur yang baru ini kamu selalu sehat, bahagia, dan semua mimpimu pelan-pelan jadi nyata.
+
+Kamu pantas dicintai dan dimanjakan. Hari ini, biarkan aku bikin kamu merasa seistimewa kamu bikin aku merasa.
+
+Aku sayang kamu, selalu.
+— {from}`,
+
+  reasonsTitle: "20 alasan aku sayang kamu",
+  reasons: [
+    "Senyummu bikin hariku lebih ringan.",
+    "Kamu sabar banget sama aku.",
+    "Ketawamu menular.",
+    "Kamu dengerin ceritaku sampai habis.",
+    "Hal biasa jadi seru kalau sama kamu.",
+    "Kamu selalu ada pas aku butuh.",
+    "Kamu lucu tanpa sadar.",
+    "Pelukanmu tempat paling aman.",
+    "Kamu berjuang keras buat mimpimu.",
+    "Kamu perhatian sama hal-hal kecil.",
+    "Kamu bikin aku jadi versi terbaikku.",
+    "Kamu tahu cara nenangin aku.",
+    "Suaramu bikin tenang.",
+    "Kamu jujur, bahkan saat itu susah.",
+    "Kamu rela nungguin aku dandan.",
+    "Kamu ingat detail kecil tentang aku.",
+    "Kamu bikin cinta terasa sederhana.",
+    "Kamu bikin aku berani mencoba.",
+    "Kamu rumah buat hatiku.",
+    "Karena itu kamu. Cuma kamu."
+  ],
+  outro: "I love you, always."
+};
+/* ========================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const fill = t => t
+  .replaceAll("{name}", CONFIG.name)
+  .replaceAll("{age}", CONFIG.age)
+  .replaceAll("{from}", CONFIG.from);
+
+const setImg = (el, src) => {
+  el.style.setProperty("--img", `url("${src}")`);
+};
+
+/* ADEGAN */
+let cur = "gate";
+let busy = false;
+let envOpen = false;
+
+function show(id) {
+  if (busy) return;
+  busy = true;
+  cur = id;
+
+  $$(".scene").forEach(s => s.classList.remove("active"));
+
+  setTimeout(() => {
+    $("#" + id).classList.add("active");
+    busy = false;
+    if (id === "env") {
+      envOpen = false;
+      $("#envSvg").classList.remove("open");
+    }
+  }, 330);
+}
+
+$$("[data-go]").forEach(b => {
+  b.onclick = () => show(b.dataset.go);
+});
+
+/* MUSIK */
+const bgm = new Audio(CONFIG.music);
+bgm.loop = true;
+bgm.volume = 0.6;
+
+const sync = () => {
+  $("#mus").style.opacity = bgm.paused ? .55 : 1;
+  $("#vinyl").classList.toggle("on", !bgm.paused);
+  $("#ic1").classList.toggle("hide", !bgm.paused);
+  $("#ic2").classList.toggle("hide", bgm.paused);
+};
+
+bgm.onplay = bgm.onpause = sync;
+sync();
+
+const toggle = () => {
+  if (bgm.paused) {
+    bgm.play().catch(() => {
+      alert("Musik belum bisa diputar. Periksa lokasi file musik.mp3.");
+    });
+  } else {
+    bgm.pause();
+  }
+};
+
+$("#mus").onclick = $("#vinyl").onclick = toggle;
+
+/* HATI RENDA */
+const H = "M100 178C30 120 8 90 8 58C8 30 30 10 56 10C76 10 92 20 100 36C108 20 124 10 144 10C170 10 192 30 192 58C192 90 170 120 100 178Z";
+
+const lace = () => `
+<svg class="lace" viewBox="-12 -12 224 214">
+<path d="${H}" fill="#fffaf3" stroke="#fffaf3" stroke-width="12"/>
+<rect width="200" height="190" fill="url(#pg)" clip-path="url(#hc)"/>
+<image class="cimg" href="${CONFIG.cover}" width="200" height="190" preserveAspectRatio="${CONFIG.coverFocus}" clip-path="url(#hc)"/>
+<path d="${H}" fill="none" stroke="#c98d95" stroke-width="1.2" stroke-dasharray="2 4"/>
+</svg>`;
+
+$("#gLace").innerHTML = lace();
+$("#fLace").innerHTML = lace();
+
+/* SANDI */
+const PL = CONFIG.passcode.length;
+let code = "";
+
+$("#hint").textContent = CONFIG.hint;
+$("#hint").style.whiteSpace = "pre-line";
+
+"123456789*0#".split("").forEach(k => {
+  const b = document.createElement("button");
+  b.textContent = k;
+  b.onclick = () => press(k);
+  $("#kp").append(b);
+});
+
+function paint() {
+  $("#dots").innerHTML = Array.from(
+    {length:PL},
+    (_,i) => `<i>${i < code.length ? "*" : ""}</i>`
+  ).join("");
+}
+
+function press(k) {
+  if (cur !== "gate") return;
+
+  if (k === "*") code = code.slice(0,-1);
+  else if (k === "#") code = "";
+  else if (code.length < PL) code += k;
+
+  paint();
+
+  if (code.length === PL) {
+    if (code === CONFIG.passcode) {
+      bgm.play().catch(() => {});
+      setTimeout(() => show("hub"),700);
+    } else {
+      $("#dots").classList.add("shake");
+      setTimeout(() => {
+        $("#dots").classList.remove("shake");
+        code = "";
+        paint();
+      },500);
+    }
+  }
+}
+
+addEventListener("keydown",e => {
+  if (/^\d$/.test(e.key)) press(e.key);
+  if (e.key === "Backspace") press("*");
+});
+
+paint();
+if (!PL) setTimeout(() => show("hub"),50);
+
+/* KOTAK KEJUTAN */
+const BOXES = [
+  ["env","surat"],
+  ["mem","kenangan"],
+  ["rsn",`${CONFIG.reasons.length} alasan`],
+  ["cakeS","kue & harapan"]
+];
+
+const done = new Set();
+
+BOXES.forEach(([id,label]) => {
+  const b = document.createElement("button");
+  b.className = "box";
+  b.id = "b-" + id;
+  b.innerHTML = `<svg viewBox="0 0 120 120"><use href="#hbox"/></svg><span>${label}</span>`;
+  b.onclick = () => show(id);
+  $("#boxes").append(b);
+});
+
+function mark(id) {
+  if (done.has(id)) return;
+  done.add(id);
+  $("#b-" + id).classList.add("done");
+
+  if (done.size === BOXES.length) {
+    $("#toFin").classList.remove("hide");
+  }
+}
+
+/* AMPLOP */
+$("#envSvg").onclick = () => {
+  if (envOpen) return;
+  envOpen = true;
+  $("#envSvg").classList.add("open");
+  setTimeout(() => {
+    if (cur === "env") show("letter");
+  },1100);
+};
+
+/* SURAT - 3 FOTO */
+$("#ltxt").textContent = fill(CONFIG.letter);
+
+CONFIG.photos.slice(0,3).forEach(src => {
+  const i = document.createElement("i");
+  i.className = "ph";
+  setImg(i,src);
+  $("#col").append(i);
+});
+
+/* KENANGAN - TEPAT 4 FOTO */
+function renderMemoryPhotos() {
+  $("#pols").innerHTML = "";
+
+  CONFIG.photos.slice(0,4).forEach((src,i) => {
+    const d = document.createElement("div");
+    d.className = "pol";
+    d.style.setProperty("--r",[-6,3,-3,6][i] + "deg");
+
+    const p = document.createElement("i");
+    p.className = "ph";
+    setImg(p,src);
+
+    d.append(p);
+    $("#pols").append(d);
+  });
+}
+
+renderMemoryPhotos();
+
+/* ALASAN */
+const total = CONFIG.reasons.length;
+let seen = 0;
+
+$("#rTitle").textContent = CONFIG.reasonsTitle;
+$("#prog").textContent = `0/${total} terbuka`;
+
+CONFIG.reasons.forEach((r,i) => {
+  const b = document.createElement("button");
+  b.className = "hb";
+  b.textContent = "♡";
+  b.setAttribute("aria-label","Alasan " + (i+1));
+
+  b.onclick = () => {
+    $("#reason").textContent = `${i+1}. ${r}`;
+
+    if (b.classList.contains("done")) return;
+
+    b.classList.add("done");
+    b.textContent = "♥";
+    $("#prog").textContent = `${++seen}/${total} terbuka`;
+
+    if (seen === total) {
+      mark("rsn");
+      setTimeout(() => {
+        if (cur === "rsn") show("hub");
+      },2800);
+    }
+  };
+
+  $("#hearts").append(b);
+});
+
+/* BUNGA MEKAR */
+function bloom() {
+  const stage = $("#bloomFx");
+  stage.innerHTML = "";
+
+  const flowerSVG = `
+  <svg viewBox="0 0 120 180" width="100%">
+  <defs>
+    <radialGradient id="roseGrad">
+      <stop offset="0%" stop-color="#ffe0df"/>
+      <stop offset="45%" stop-color="#ed6684"/>
+      <stop offset="100%" stop-color="#850e2e"/>
+    </radialGradient>
+  </defs>
+
+  <path d="M60 90 Q55 135 65 180"
+    stroke="#28683c" stroke-width="5" fill="none"/>
+
+  <path d="M60 145 Q25 115 22 143 Q38 163 60 145"
+    fill="#397c48"/>
+
+  <path d="M62 158 Q92 125 103 145 Q91 166 62 158"
+    fill="#4c9251"/>
+
+  <g fill="url(#roseGrad)" stroke="#a82043" stroke-width="1">
+    <ellipse class="bloom-petal" cx="60" cy="43" rx="18" ry="27"/>
+    <ellipse class="bloom-petal" cx="39" cy="52" rx="17" ry="25" transform="rotate(-48 39 52)"/>
+    <ellipse class="bloom-petal" cx="81" cy="52" rx="17" ry="25" transform="rotate(48 81 52)"/>
+    <ellipse class="bloom-petal" cx="39" cy="76" rx="17" ry="24" transform="rotate(-85 39 76)"/>
+    <ellipse class="bloom-petal" cx="81" cy="76" rx="17" ry="24" transform="rotate(85 81 76)"/>
+    <ellipse class="bloom-petal" cx="60" cy="72" rx="20" ry="23"/>
+    <path class="bloom-petal" d="M48 69 Q40 42 60 49 Q82 38 72 68 Q64 84 48 69Z" fill="#f49bad"/>
+    <path class="bloom-petal" d="M53 66 Q60 48 69 65 Q65 79 53 66Z" fill="#a8173b"/>
+  </g>
+  </svg>`;
+
+  for (let i=0;i<4;i++) {
+    const flower = document.createElement("div");
+    flower.className = "bloom-flower";
+    flower.innerHTML = flowerSVG;
+    stage.appendChild(flower);
+  }
+
+  for (let i=0;i<18;i++) {
+    const petal = document.createElement("span");
+    petal.className = "falling-petal";
+    petal.style.left = Math.random()*100 + "%";
+    petal.style.animationDelay = Math.random()*.7 + "s";
+    stage.appendChild(petal);
+  }
+
+  setTimeout(() => {
+    stage.innerHTML = "";
+  },4500);
+}
+
+/* KUE DAN LILIN */
+const digits = String(CONFIG.age).split("");
+
+digits.forEach((d,i) => {
+  const x = 120 + (i-(digits.length-1)/2)*52;
+
+  $("#candles").insertAdjacentHTML("beforeend",`
+    <text x="${x}" y="110" text-anchor="middle"
+      font-size="64" font-weight="700"
+      font-family="'Josefin Sans',sans-serif"
+      fill="#fffaf3" stroke="#8a1329"
+      stroke-width="3" paint-order="stroke">${d}</text>
+
+    <g transform="translate(${x} 56)">
+      <g class="flame">
+        <path d="M0-17C9-6 9 4 0 4S-9-6 0-17z" fill="#ffb02e"/>
+        <path d="M0-8C4-3 4 2 0 2S-4-3 0-8z" fill="#fff3b0"/>
+      </g>
+    </g>
+  `);
+});
+
+let blown = false;
+
+function blowAll() {
+  if (blown) return;
+
+  $$(".flame").forEach(f => f.classList.add("out"));
+
+  blown = true;
+  bloom();
+  mark("cakeS");
+
+  $("#wishTxt").textContent =
+    "Semoga semua harapanmu terkabul";
+
+  $("#blowRow").classList.add("hide");
+
+  setTimeout(() => {
+    if (cur === "cakeS") show("hub");
+  },5000);
+}
+
+$$(".flame").forEach(f => {
+  f.onclick = blowAll;
+});
+
+$("#blowBtn").onclick = blowAll;
+
+/* TIUP DENGAN MIKROFON */
+$("#micBtn").onclick = async () => {
+  if (blown) return;
+
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({
+      audio:true
+    });
+
+    const ac = new AudioContext();
+    const an = ac.createAnalyser();
+
+    ac.createMediaStreamSource(st).connect(an);
+
+    const d = new Uint8Array(an.fftSize);
+
+    $("#micBtn").textContent = "🎤 ayo tiup...";
+
+    function listen() {
+      if (blown) {
+        st.getTracks().forEach(t => t.stop());
+        ac.close();
+        return;
+      }
+
+      an.getByteTimeDomainData(d);
+
+      let volume = 0;
+      for (const v of d) {
+        volume = Math.max(volume,Math.abs(v-128));
+      }
+
+      if (volume > 70) {
+        st.getTracks().forEach(t => t.stop());
+        ac.close();
+        blowAll();
+        return;
+      }
+
+      requestAnimationFrame(listen);
+    }
+
+    listen();
+
+  } catch {
+    $("#micBtn").textContent =
+      "Mic tidak tersedia, gunakan tombol";
+  }
+};
+
+/* PENUTUP */
+let clock;
+
+function enterFin() {
+  $("#fTop").textContent = `Happy Birthday, ${CONFIG.name}!`;
+  $("#big").textContent = CONFIG.age;
+  $("#outro").textContent = CONFIG.outro;
+
+  if (!CONFIG.birth) return;
+
+  const tick = () => {
+    const ms = Date.now() - new Date(CONFIG.birth);
+
+    $("#age").textContent =
+      `Sudah ${Math.floor(ms/864e5).toLocaleString("id-ID")} hari, ${Math.floor(ms/36e5)%24} jam, ${Math.floor(ms/6e4)%60} menit, ${Math.floor(ms/1e3)%60} detik dunia ini punya kamu.`;
+  };
+
+  tick();
+  clearInterval(clock);
+  clock = setInterval(tick,1000);
+}
+
+$("#toFin").onclick = () => show("fin");
+
+const originalShow = show;
+show = function(id) {
+  originalShow(id);
+  if (id === "fin") {
+    setTimeout(() => {
+      if (cur === "fin") enterFin();
+    },350);
+  }
+};
+
+$("#again").onclick = () => location.reload();
+
+/* CANVAS RESPONSIVE */
+const cv = $("#cv");
+const cx = cv.getContext("2d");
+
+function fit() {
+  const ratio = window.devicePixelRatio || 1;
+  cv.width = innerWidth * ratio;
+  cv.height = innerHeight * ratio;
+  cv.style.width = innerWidth + "px";
+  cv.style.height = innerHeight + "px";
+  cx.setTransform(ratio,0,0,ratio,0,0);
+}
+
+fit();
+addEventListener("resize",fit);
+</script>
+</body>
+</html>
